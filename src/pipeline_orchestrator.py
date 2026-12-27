@@ -69,13 +69,67 @@ def run_story_writing(book_dir):
 
 
 def run_illustration(book_dir, character):
-    """Illustrations already generated in pro_illustrations/. Verify."""
+    """Illustrations: try FreeLLMAPI cloud generation first, fallback to local pro_illustrations."""
+    import os
+    import base64
+
+    # 1. Try FreeLLMAPI cloud generation
+    try:
+        from freellmapi_image_gen import generate_anime_scene
+        llm_dir = os.path.join(book_dir, "llm_illustrations")
+        os.makedirs(llm_dir, exist_ok=True)
+
+        # Generate 14 scenes for anime book
+        prompts = [
+            "Sakura happy in Tokyo night streets, manga style, children picture book",
+            "Falling star and Kyoibi appear, gentle anime style",
+            "Kyoibi offers Sakura becoming a hero, cute anime style",
+            "Sakura transforms into magical pink outfit, magical girl style",
+            "Sakura and Hiro meet in the street, tech-hero and magical girl",
+            "Shadow monster in Tokyo tower, dark anime style",
+            "Sakura releases magic roses, pink magic style",
+            "Hiro releases electronic cubes, blue tech style",
+            "Rainbow of pink and blue magic covers the city",
+            "Shadow monster disappears into butterflies of light",
+            "Tokyo citizens thank the heroes, celebration style",
+            "Kyoibi gives final advice to Sakura, wise mentor style",
+            "Sakura touches her heart and smiles, emotional moment",
+            "Heroes guard Tokyo from Tokyo tower at night, determined"
+        ]
+
+        generated = 0
+        for i, prompt in enumerate(prompts, start=1):
+            img_bytes = generate_anime_scene(prompt, size=(2400, 1800))
+            if img_bytes:
+                out_path = os.path.join(llm_dir, f"scene_{i:02d}.png")
+                with open(out_path, "wb") as f:
+                    f.write(img_bytes)
+                generated += 1
+            print(f"    [LLM] Scene {i}: {'generated' if img_bytes else 'failed'}")
+
+        if generated > 0:
+            print(f"    FreeLLMAPI: {generated}/{len(prompts)} illustrations generated via cloud")
+            # Copy to pro_illustrations for compatibility
+            pro_dir = os.path.join(book_dir, "pro_illustrations")
+            os.makedirs(pro_dir, exist_ok=True)
+            for f in os.listdir(llm_dir):
+                src = os.path.join(llm_dir, f)
+                dst = os.path.join(pro_dir, f)
+                if not os.path.exists(dst):
+                    import shutil
+                    shutil.copy2(src, dst)
+            return True
+    except Exception as e:
+        print(f"    [LLM] Cloud illustration skipped: {type(e).__name__}: {str(e)[:100]}")
+
+    # 2. Fallback to local pro_illustrations
     illus_dir = os.path.join(book_dir, "pro_illustrations")
     if os.path.exists(illus_dir):
         count = len([f for f in os.listdir(illus_dir) if f.endswith(".png")])
-        print(f"    {count} illustrations found — OK")
+        print(f"    {count} local illustrations found — OK (fallback)")
         return True
-    print("    WARNING: pro_illustrations/ not found")
+
+    print("    WARNING: No illustrations found (neither LLM nor local)")
     return False
 
 
