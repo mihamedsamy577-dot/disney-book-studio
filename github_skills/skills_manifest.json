@@ -70,6 +70,50 @@
       "file_location": "github_skills/kdp_publishing/"
     }
   ],
+  "external_skills": [
+    {
+      "skill_id": "agent_skills",
+      "name": "Agent Skills Framework",
+      "github_repo": "https://github.com/mstfash/skills",
+      "category": "framework",
+      "description": "Agent skill framework from mstfash - used for skill registration and orchestration"
+    },
+    {
+      "skill_id": "walt_disney_persona",
+      "name": "Walt Disney Persona",
+      "github_repo": "https://github.com/sethmblack/persona-walt-disney",
+      "category": "persona",
+      "description": "Walt Disney persona skill - creative direction and storytelling style"
+    },
+    {
+      "skill_id": "disney_motion",
+      "name": "Disney Motion Skill",
+      "github_repo": "https://github.com/BearThreat/disney-motion-skill",
+      "category": "animation",
+      "description": "Disney motion/animation skill for movement and animation principles"
+    },
+    {
+      "skill_id": "disney_architect",
+      "name": "Disney Architect",
+      "github_repo": "https://github.com/NotVann/disney-architect",
+      "category": "architecture",
+      "description": "Disney architecture skill for studio structure and design patterns"
+    },
+    {
+      "skill_id": "daily_storybook",
+      "name": "Daily Storybook",
+      "github_repo": "https://github.com/jiangweiken22-cmd/daily-storybook",
+      "category": "story_generation",
+      "description": "Daily automated storybook generation skill"
+    },
+    {
+      "skill_id": "agent_skill_topic",
+      "name": "Agent Skill Topic",
+      "github_repo": "https://github.com/topics/agent-skill",
+      "category": "topic",
+      "description": "GitHub topic page for agent skills - discovery and reference"
+    }
+  ],
   "production_pipeline": [
     "story_writing",
     "illustration",
