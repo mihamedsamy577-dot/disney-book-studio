@@ -1,0 +1,9 @@
+*.png
+*.pdf
+__pycache__/
+*.pyc
+.env
+.DS_Store
+Thumbs.db
+books_output/
+book_factory_output/

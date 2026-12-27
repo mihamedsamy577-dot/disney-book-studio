@@ -1,0 +1,88 @@
+{
+  "studio_name": "Disney Book Studio",
+  "version": "1.0.0",
+  "description": "AI-powered children's book production pipeline - Disney style",
+  "github_skills": [
+    {
+      "skill_id": "story_writing",
+      "name": "Story Writing & Script Generation",
+      "category": "content",
+      "github_repo": "https://github.com/disney-book-studio/story-writing",
+      "status": "local_ready",
+      "description": "Generates children's story text, scene breakdowns, character arcs, and dialogue",
+      "input": ["book_title", "target_age", "theme", "moral_lesson"],
+      "output": ["story.md", "scenes.json", "character_profiles.json"],
+      "file_location": "github_skills/story_writing/"
+    },
+    {
+      "skill_id": "illustration",
+      "name": "AI Illustration Generation",
+      "category": "visual",
+      "github_repo": "https://github.com/disney-book-studio/illustration",
+      "status": "local_ready",
+      "description": "Generates full-page color illustrations for each story scene using AI image models",
+      "input": ["scene_description", "character_design", "art_style", "color_palette"],
+      "output": ["scene_XX.png", "illustration_prompts.json"],
+      "file_location": "github_skills/illustration/"
+    },
+    {
+      "skill_id": "cover_design",
+      "name": "Professional Cover Design",
+      "category": "visual",
+      "github_repo": "https://github.com/disney-book-studio/cover-design",
+      "status": "local_ready",
+      "description": "Designs Amazon KDP-ready book covers at 300 DPI with title, character, and age badge",
+      "input": ["book_title", "character_name", "age_range", "color_palette"],
+      "output": ["cover_pro.png", "cover_pro.pdf"],
+      "file_location": "github_skills/cover_design/"
+    },
+    {
+      "skill_id": "pdf_assembly",
+      "name": "PDF Book Assembly",
+      "category": "production",
+      "github_repo": "https://github.com/disney-book-studio/pdf-assembly",
+      "status": "local_ready",
+      "description": "Assembles full-bleed PDF books with cover, illustrations, story text, and copyright page",
+      "input": ["cover_image", "illustrations", "story_text", "metadata"],
+      "output": ["book_pro.pdf", "book_fullbleed.pdf"],
+      "file_location": "github_skills/pdf_assembly/"
+    },
+    {
+      "skill_id": "quality_control",
+      "name": "Quality Control & Review",
+      "category": "qa",
+      "github_repo": "https://github.com/disney-book-studio/quality-control",
+      "status": "local_ready",
+      "description": "Reviews PDF output for image embedding, text clarity, page count, and KDP compliance",
+      "input": ["book_pdf", "quality_standards"],
+      "output": ["qa_report.json", "pass_fail_status"],
+      "file_location": "github_skills/quality_control/"
+    },
+    {
+      "skill_id": "kdp_publishing",
+      "name": "Amazon KDP Publishing",
+      "category": "distribution",
+      "github_repo": "https://github.com/disney-book-studio/kdp-publishing",
+      "status": "pending_credentials",
+      "description": "Prepares KDP metadata, keywords, categories, and upload-ready files for Amazon KDP",
+      "input": ["book_pdf", "cover_pdf", "kdp_metadata"],
+      "output": ["kdp_metadata.json", "upload_ready_files/"],
+      "file_location": "github_skills/kdp_publishing/"
+    }
+  ],
+  "production_pipeline": [
+    "story_writing",
+    "illustration",
+    "cover_design",
+    "pdf_assembly",
+    "quality_control",
+    "kdp_publishing"
+  ],
+  "output_directory": "books_output/",
+  "kdp_format": {
+    "page_size": "8.5x8.5 inches (216x216mm)",
+    "dpi": 300,
+    "color_mode": "RGB",
+    "bleed": "0.125 inches"
+  }
+}
