@@ -1,0 +1,15 @@
+[submodule "github_skills/external/agent-skills"]
+	path = github_skills/external/agent-skills
+	url = https://github.com/mstfash/skills.git
+[submodule "github_skills/external/walt-disney-persona"]
+	path = github_skills/external/walt-disney-persona
+	url = https://github.com/sethmblack/persona-walt-disney.git
+[submodule "github_skills/external/disney-motion"]
+	path = github_skills/external/disney-motion
+	url = https://github.com/BearThreat/disney-motion-skill.git
+[submodule "github_skills/external/disney-architect"]
+	path = github_skills/external/disney-architect
+	url = https://github.com/NotVann/disney-architect.git
+[submodule "github_skills/external/daily-storybook"]
+	path = github_skills/external/daily-storybook
+	url = https://github.com/jiangweiken22-cmd/daily-storybook.git
