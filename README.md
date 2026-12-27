@@ -51,6 +51,15 @@ ls books_output/
 ## Output
 
 Finished books are placed in `books_output/<BookName>/` with:
+
+### Anime_Adventure_Tokyo (Anime/Manga picture book, Arabic)
+- `story.md` — 14-scene anime story with per-character voice directions
+- `illustrations/scene_XX.png` — 14 manga-style illustrations (ساكورا, هيرو, كيوبي, وحش الظلال)
+- `audio_chapters/chapter_XX.mp3` — 14 Arabic narration chapters with different voices per character
+- `audiobook_manifest.json` — chapter-to-voice mapping
+- `Anime_Adventure_Tokyo.pdf` — 16-page full-bleed 216x216mm PDF with images + Arabic text
+
+### Professional books (KDP-ready)
 - `book_pro.pdf` — 17-page full-bleed KDP-ready PDF
 - `cover_pro.png` — 3000x3000px cover at 300 DPI
 - `qa_report.json` — quality assurance report
@@ -85,4 +94,3 @@ Finished books are placed in `books_output/<BookName>/` with:
 ## Note
 
 Claude cannot access GitHub directly. All git operations must be run by you on your machine.
-PYEOF
